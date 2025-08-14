@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="col-md-8 offset-md-2">
+  <h2>My Profile</h2>
+  {% if profile.avatar %}
+    <img src="{{ profile.avatar.url }}" width="120" class="mb-2" alt="avatar">
+  {% endif %}
+  <p><strong>Username:</strong> {{ request.user.username }}</p>
+  <p><strong>Full name:</strong> {{ profile.full_name }}</p>
+  <p><strong>Email:</strong> {{ request.user.email }}</p>
+  <p><strong>Bio:</strong> {{ profile.bio }}</p>
+  <a href="{% url 'accounts:profile-edit' %}" class="btn btn-sm btn-primary">Edit Profile</a>
+</div>
+{% endblock %}

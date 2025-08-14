@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load form_tags %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h2 class="text-center mb-4">Edit Profile</h2>
+          {% if user_form.errors or profile_form.errors %}
+            <div class="alert alert-danger">
+              Please correct the error(s) below.
+            </div>
+          {% endif %}
+          <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="id_first_name" class="form-label">First Name</label>
+                {{ user_form.first_name|add_class:"form-control" }}
+                {% for error in user_form.first_name.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </div>
+              <div class="col-md-6">
+                <label for="id_last_name" class="form-label">Last Name</label>
+                {{ user_form.last_name|add_class:"form-control" }}
+                {% for error in user_form.last_name.errors %}
+                  <div class="text-danger small">{{ error }}</div>
+                {% endfor %}
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="id_email" class="form-label">Email</label>
+              {{ user_form.email|add_class:"form-control" }}
+              {% for error in user_form.email.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="mb-3">
+              <label for="id_bio" class="form-label">Bio</label>
+              {{ profile_form.bio|add_class:"form-control" }}
+              {% for error in profile_form.bio.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="mb-3">
+              <label for="id_avatar" class="form-label">Avatar</label>
+              {{ profile_form.avatar|add_class:"form-control" }}
+              {% for error in profile_form.avatar.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="mb-3">
+              <label for="id_phone" class="form-label">Phone</label>
+              {{ profile_form.phone|add_class:"form-control" }}
+              {% for error in profile_form.phone.errors %}
+                <div class="text-danger small">{{ error }}</div>
+              {% endfor %}
+            </div>
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,11 @@
+from django.urls import path
+from . import views
+
+app_name = 'courses'
+
+urlpatterns = [
+    path('', views.CourseListView.as_view(), name='course-list'),
+    path('create/', views.CourseCreateView.as_view(), name='course-create'),
+    path('<int:pk>/edit/', views.CourseUpdateView.as_view(), name='course-update'),
+    path('<int:pk>/delete/', views.CourseDeleteView.as_view(), name='course-delete'),
+]
